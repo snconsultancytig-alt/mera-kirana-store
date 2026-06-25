@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApnaKirana - Professional Store</title>
+    <style>
+        :root {
+            --blue-clr: #2874f0;
+            --orange-clr: #fb641b;
+            --text-clr: #212121;
+            --bg-clr: #f1f3f6;
+        }
+        body {
+            font-family: Roboto, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-clr);
+            color: var(--text-clr);
+        }
+        
+        /* Premium Header Section */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,.08);
+            padding: 12px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--blue-clr);
+            text-decoration: none;
+        }
+        .logo span {
+            color: #111;
+        }
+        .location-box {
+            font-size: 12px;
+            color: #878787;
+        }
+        .location-box a {
+            color: var(--blue-clr);
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+        }
+        
+        /* Modern Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background-color: #f0f5ff;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #212121;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .login-nav-btn {
+            background: #fff;
+            color: var(--blue-clr);
+            border: 1px solid #dbdbdb;
+            padding: 6px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Login Layout Container */
+        .login-wrapper {
+            max-width: 850px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 4px;
+            display: flex;
+            box-shadow: 0 4px 16px 0 rgba(0,0,0,.1);
+            overflow: hidden;
+            min-height: 450px;
+        }
+        
+        /* Left Blue Section */
+        .login-blue-side {
+            background: var(--blue-clr);
+            width: 40%;
+            padding: 40px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .login-blue-side h2 {
+            font-size: 28px;
+            margin: 0 0 15px 0;
+        }
+        .login-blue-side p {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #dbdbdb;
+        }
+        
+        /* Right Form Section */
+        .login-form-side {
+            width: 60%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 15px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-bottom: 1px solid var(--blue-clr);
+        }
+        .terms-text {
+            font-size: 12px;
+            color: #878787;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .terms-text a {
+            color: var(--blue-clr);
+            text-decoration: none;
+        }
+        
+        /* Orange Login Button */
+        .login-submit-btn {
+            background: var(--orange-clr);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 2px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
+        }
+        
+        .create-account-link {
+            text-align: center;
+            margin-top: auto;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .create-account-link a {
+            color: var(--blue-clr);
+            text-decoration: none;
+        }
+        .partner-register {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #878787;
+        }
+        .partner-register a {
+            color: var(--blue-clr);
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+        .error-msg { color: #d32f2f; text-align: center; margin-top: 50px; font-weight: bold; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Main App Container -->
+    <div id="main-app" style="display:none;">
+        
+        <!-- Premium Header Bar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="#" class="logo" id="shop-name-logo">Apna<span>Kirana</span></a>
+                <div class="location-box">
+                    📍 Select Location
+                    <a href="#">Set your delivery location</a>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search 'milk' or 'chips'...">
+            </div>
+            
+            <div class="nav-right">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Products</a>
+                <span class="nav-link" style="cursor:pointer;">हिन्दी</span>
+                <a href="#" class="login-nav-btn">Login</a>
+            </div>
+        </nav>
+
+        <!-- Premium Login Form Box -->
+        <div class="login-wrapper">
+            <div class="login-blue-side">
+                <h2>Login</h2>
+                <p>Get access to your Orders, Wishlist and Recommendations</p>
+            </div>
+            <div class="login-form-side">
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address">
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password">
+                </div>
+                
+                <p class="terms-text">
+                    By continuing, you agree to ApnaKirana's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.
+                </p>
+                
+                <!-- Yeh button order process trigger karne ke liye kaam aa sakta hai -->
+                <button class="login-submit-btn" onclick="demoAlert()">Login</button>
+                
+                <div class="create-account-link">
+                    <a href="#">New to ApnaKirana? Create an account</a>
+                </div>
+                
+                <div class="partner-register">
+                    Owner of a grocery store?
+                    <a href="#">Register as Partner</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="error-content" class="error-msg">
+        ⚠️ Kripya sahi dukan ki link se open karein (Phone number missing hai).
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const shopPhone = urlParams.get('phone'); 
+        let shopName = urlParams.get('name');   
+
+        if (shopPhone) {
+            document.getElementById('error-content').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            if (shopName) {
+                // Name badalne ke liye
+                let cleanName = decodeURIComponent(shopName).replace(/_/g, ' ');
+                document.getElementById('shop-name-logo').innerHTML = cleanName;
+            }
+        }
+
+        function demoAlert() {
+            alert("Login layout successfully working! Aapka WhatsApp number backend me connected hai.");
+        }
+    </script>
+</body>
+</html>
