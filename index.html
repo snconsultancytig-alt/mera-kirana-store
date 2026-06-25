@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
@@ -8,6 +8,7 @@
         :root {
             --blue-clr: #2874f0;
             --orange-clr: #fb641b;
+            --primary-color: #2e7d32;
             --text-clr: #212121;
             --bg-clr: #f1f3f6;
         }
@@ -42,226 +43,114 @@
             color: var(--blue-clr);
             text-decoration: none;
         }
-        .logo span {
-            color: #111;
-        }
-        .location-box {
-            font-size: 12px;
-            color: #878787;
-        }
-        .location-box a {
-            color: var(--blue-clr);
-            text-decoration: none;
-            display: block;
-            font-weight: bold;
-        }
+        .logo span { color: #111; }
         
-        /* Modern Search Bar */
-        .search-container {
-            flex: 1;
-            max-width: 500px;
-            margin: 0 20px;
-        }
+        .search-container { flex: 1; max-width: 450px; margin: 0 20px; }
         .search-bar {
-            width: 100%;
-            padding: 10px 15px;
-            border: 1px solid #e0e0e0;
-            border-radius: 4px;
-            background-color: #f0f5ff;
-            font-size: 14px;
-            outline: none;
+            width: 100%; padding: 10px 15px; border: 1px solid #e0e0e0;
+            border-radius: 4px; background-color: #f0f5ff; font-size: 14px; outline: none;
         }
         
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 25px;
+        .nav-right { display: flex; align-items: center; gap: 25px; }
+        .nav-link { text-decoration: none; color: #212121; font-size: 15px; font-weight: 500; }
+
+        /* Login Layout Box */
+        .login-wrapper {
+            max-width: 850px; margin: 50px auto; background: #fff;
+            border-radius: 4px; display: flex; box-shadow: 0 4px 16px 0 rgba(0,0,0,.1);
+            overflow: hidden; min-height: 450px;
         }
-        .nav-link {
-            text-decoration: none;
-            color: #212121;
-            font-size: 15px;
-            font-weight: 500;
+        .login-blue-side {
+            background: var(--blue-clr); width: 40%; padding: 40px; color: #fff;
         }
-        .login-nav-btn {
-            background: #fff;
-            color: var(--blue-clr);
-            border: 1px solid #dbdbdb;
-            padding: 6px 24px;
-            border-radius: 4px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
+        .login-blue-side h2 { font-size: 28px; margin: 0 0 15px 0; }
+        .login-form-side { width: 60%; padding: 50px; display: flex; flex-direction: column; }
+        .input-group { margin-bottom: 20px; }
+        .input-group input { width: 100%; padding: 12px 0; border: none; border-bottom: 1px solid #e0e0e0; font-size: 15px; outline: none; }
+        .login-submit-btn {
+            background: var(--orange-clr); color: #fff; border: none; width: 100%;
+            padding: 14px; font-size: 15px; font-weight: bold; border-radius: 2px; cursor: pointer;
         }
 
-        /* Login Layout Container */
-        .login-wrapper {
-            max-width: 850px;
-            margin: 50px auto;
-            background: #fff;
-            border-radius: 4px;
-            display: flex;
-            box-shadow: 0 4px 16px 0 rgba(0,0,0,.1);
-            overflow: hidden;
-            min-height: 450px;
+        /* Products Page Layout (Login ke baad dikhega) */
+        .store-container { max-width: 700px; margin: 30px auto; padding: 0 15px; display: none; }
+        .section-title { font-size: 20px; margin-bottom: 15px; color: var(--primary-color); font-weight: bold; }
+        .product-card {
+            background: white; padding: 15px; margin-bottom: 12px; border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;
         }
+        .product-info strong { display: block; font-size: 16px; }
+        .product-info span { color: #666; font-size: 14px; }
+        .qty-btn { background: var(--primary-color); color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
         
-        /* Left Blue Section */
-        .login-blue-side {
-            background: var(--blue-clr);
-            width: 40%;
-            padding: 40px;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
+        /* Cart Style */
+        .cart-box { background: #fff; padding: 20px; margin-top: 25px; border-radius: 8px; border: 2px solid var(--primary-color); }
+        .cart-box h3 { margin: 0 0 10px 0; color: var(--primary-color); border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        .total-row { font-size: 18px; display: flex; justify-content: space-between; margin-top: 15px; font-weight: bold; }
+        .whatsapp-btn {
+            background: #25D366; color: white; width: 100%; padding: 14px; font-size: 16px;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 15px;
         }
-        .login-blue-side h2 {
-            font-size: 28px;
-            margin: 0 0 15px 0;
-        }
-        .login-blue-side p {
-            font-size: 15px;
-            line-height: 1.5;
-            color: #dbdbdb;
-        }
-        
-        /* Right Form Section */
-        .login-form-side {
-            width: 60%;
-            padding: 50px;
-            display: flex;
-            flex-direction: column;
-        }
-        .input-group {
-            margin-bottom: 20px;
-        }
-        .input-group input {
-            width: 100%;
-            padding: 12px 0;
-            border: none;
-            border-bottom: 1px solid #e0e0e0;
-            font-size: 15px;
-            outline: none;
-        }
-        .input-group input:focus {
-            border-bottom: 1px solid var(--blue-clr);
-        }
-        .terms-text {
-            font-size: 12px;
-            color: #878787;
-            margin-bottom: 20px;
-            line-height: 1.4;
-        }
-        .terms-text a {
-            color: var(--blue-clr);
-            text-decoration: none;
-        }
-        
-        /* Orange Login Button */
-        .login-submit-btn {
-            background: var(--orange-clr);
-            color: #fff;
-            border: none;
-            width: 100%;
-            padding: 14px;
-            font-size: 15px;
-            font-weight: bold;
-            border-radius: 2px;
-            cursor: pointer;
-            box-shadow: 0 1px 2px 0 rgba(0,0,0,.2);
-        }
-        
-        .create-account-link {
-            text-align: center;
-            margin-top: auto;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        .create-account-link a {
-            color: var(--blue-clr);
-            text-decoration: none;
-        }
-        .partner-register {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 13px;
-            color: #878787;
-        }
-        .partner-register a {
-            color: var(--blue-clr);
-            text-decoration: none;
-            font-weight: bold;
-            display: block;
-            margin-top: 5px;
-        }
-        .error-msg { color: #d32f2f; text-align: center; margin-top: 50px; font-weight: bold; padding: 20px; }
+        .error-msg { color: #d32f2f; text-align: center; margin-top: 50px; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <!-- Main App Container -->
     <div id="main-app" style="display:none;">
-        
-        <!-- Premium Header Bar -->
         <nav class="navbar">
             <div class="nav-left">
                 <a href="#" class="logo" id="shop-name-logo">Apna<span>Kirana</span></a>
-                <div class="location-box">
-                    📍 Select Location
-                    <a href="#">Set your delivery location</a>
-                </div>
             </div>
-            
             <div class="search-container">
                 <input type="text" class="search-bar" placeholder="Search 'milk' or 'chips'...">
             </div>
-            
             <div class="nav-right">
                 <a href="#" class="nav-link">Home</a>
-                <a href="#" class="nav-link">Products</a>
-                <span class="nav-link" style="cursor:pointer;">हिन्दी</span>
-                <a href="#" class="login-nav-btn">Login</a>
+                <span class="nav-link">हिन्दी</span>
             </div>
         </nav>
 
-        <!-- Premium Login Form Box -->
-        <div class="login-wrapper">
+        <div id="login-section" class="login-wrapper">
             <div class="login-blue-side">
                 <h2>Login</h2>
                 <p>Get access to your Orders, Wishlist and Recommendations</p>
             </div>
             <div class="login-form-side">
-                <div class="input-group">
-                    <input type="email" placeholder="Email Address">
-                </div>
-                <div class="input-group">
-                    <input type="password" placeholder="Password">
-                </div>
-                
-                <p class="terms-text">
-                    By continuing, you agree to ApnaKirana's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.
-                </p>
-                
-                <!-- Yeh button order process trigger karne ke liye kaam aa sakta hai -->
-                <button class="login-submit-btn" onclick="demoAlert()">Login</button>
-                
-                <div class="create-account-link">
-                    <a href="#">New to ApnaKirana? Create an account</a>
-                </div>
-                
-                <div class="partner-register">
-                    Owner of a grocery store?
-                    <a href="#">Register as Partner</a>
+                <div class="input-group"><input type="email" id="user-email" placeholder="Email Address"></div>
+                <div class="input-group"><input type="password" id="user-pass" placeholder="Password"></div>
+                <button class="login-submit-btn" onclick="handleLogin()">Login</button>
+                <div style="text-align:center; margin-top:20px; font-size:13px; color:#878787;">
+                    Demo Login ke liye bas button par click karein!
                 </div>
             </div>
         </div>
 
+        <div id="store-section" class="store-container">
+            <div class="section-title">🛒 Saaman ki List</div>
+            
+            <div class="product-card">
+                <div class="product-info"><strong>Aashirvaad Aata (5kg)</strong><span>Price: ₹260</span></div>
+                <button class="qty-btn" onclick="addToCart('Aashirvaad Aata (5kg)', 260)">+ Add</button>
+            </div>
+            <div class="product-card">
+                <div class="product-info"><strong>Fortune Mustard Oil (1L)</strong><span>Price: ₹175</span></div>
+                <button class="qty-btn" onclick="addToCart('Fortune Mustard Oil (1L)', 175)">+ Add</button>
+            </div>
+            <div class="product-card">
+                <div class="product-info"><strong>Tata Salt (1kg)</strong><span>Price: ₹28</span></div>
+                <button class="qty-btn" onclick="addToCart('Tata Salt (1kg)', 28)">+ Add</button>
+            </div>
+
+            <div class="cart-box">
+                <h3>Aapka Cart</h3>
+                <ul id="cart-items"><p style="color: gray; margin: 0;" id="empty-cart-msg">Cart khali hai.</p></ul>
+                <div class="total-row"><span>Total Bill:</span><span>₹<span id="total-price">0</span></span></div>
+                <button class="whatsapp-btn" onclick="sendOrder()">💬 WhatsApp Par Order Bhejein</button>
+            </div>
+        </div>
     </div>
 
-    <div id="error-content" class="error-msg">
-        ⚠️ Kripya sahi dukan ki link se open karein (Phone number missing hai).
-    </div>
+    <div id="error-content" class="error-msg">⚠️ Phone number missing hai.</div>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
@@ -272,14 +161,52 @@
             document.getElementById('error-content').style.display = 'none';
             document.getElementById('main-app').style.display = 'block';
             if (shopName) {
-                // Name badalne ke liye
-                let cleanName = decodeURIComponent(shopName).replace(/_/g, ' ');
-                document.getElementById('shop-name-logo').innerHTML = cleanName;
+                document.getElementById('shop-name-logo').innerHTML = decodeURIComponent(shopName).replace(/_/g, ' ');
             }
         }
 
-        function demoAlert() {
-            alert("Login layout successfully working! Aapka WhatsApp number backend me connected hai.");
+        // 🔥 LOGIN HONE WALA LOGIC
+        function handleLogin() {
+            // Login box ko chhupao aur dukan ka saaman dikhao
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('store-section').style.display = 'block';
+        }
+
+        let cart = {}; let total = 0;
+        function addToCart(name, price) {
+            if (cart[name]) { cart[name].qty += 1; } 
+            else { cart[name] = { price: price, qty: 1 }; }
+            total += price; updateCartUI();
+        }
+
+        function updateCartUI() {
+            let cartList = document.getElementById('cart-items');
+            cartList.innerHTML = '';
+            let itemsArray = Object.keys(cart);
+            if (itemsArray.length === 0) {
+                cartList.innerHTML = '<p style="color: gray; margin: 0;">Cart khali hai.</p>';
+            } else {
+                itemsArray.forEach(itemName => {
+                    let li = document.createElement('li');
+                    li.innerHTML = `<b>${itemName}</b> x ${cart[itemName].qty} - ₹${cart[itemName].price * cart[itemName].qty}`;
+                    cartList.appendChild(li);
+                });
+            }
+            document.getElementById('total-price').textContent = total;
+        }
+
+        function sendOrder() {
+            if(Object.keys(cart).length === 0) { alert("Cart khali hai!"); return; }
+            let displayShopName = shopName ? shopName.replace(/_/g, ' ') : 'Dukan';
+            let message = `*Naya Order (${displayShopName})* 🛒\n\n`;
+            let index = 1;
+            for (let itemName in cart) {
+                message += `${index}. ${itemName} (Qty: ${cart[itemName].qty}) - ₹${cart[itemName].price * cart[itemName].qty}\n`;
+                index++;
+            }
+            message += `\n*Total Bill: ₹${total}*`;
+            let whatsappUrl = `https://api.whatsapp.com/send?phone=${shopPhone.replace(/\D/g, '')}&text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
         }
     </script>
 </body>
